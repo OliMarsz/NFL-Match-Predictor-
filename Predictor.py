@@ -92,8 +92,10 @@ class ML:
                                 "Please ensure data is loaded.")
         next_week = self.data.loc[self.data['result'].isna(), 'week'].min()
         
-        self.train_data = self.data[self.data['week'] < (next_week)]
-        self.test_data = self.data[self.data['week'] == (next_week)]
+        self.train_data = self.data[(self.data['week'] < (next_week)) |
+                                    (self.data['season'] < 2025)]
+        self.test_data = self.data[(self.data['week'] == (next_week)) &
+                                    (self.data['season'] == 2025)]
 
         self.fit_model(predictors, n_estimators, min_samples_split, random_state)
         
@@ -128,6 +130,7 @@ ml = ML()
 ml.create_data(seasons=[2021, 2022, 2023, 2024], test=True)
 ml.fit_model()
 ml.test_predict()
+
 
 
 
